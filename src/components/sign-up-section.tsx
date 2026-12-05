@@ -53,7 +53,7 @@ export function SignUpSection() {
         <div className="text-center space-y-4 mb-12">
           <h2 className="text-3xl font-bold sm:text-4xl font-display">Student Portal Login & Register</h2>
           <p className="text-lg text-muted-foreground font-sans">
-            Access your student dashboard and be part of UNZA's premier tech society
+            Access your student dashboard and be part of UNZA&apos;s premier tech society
           </p>
         </div>
         <div className="mx-auto max-w-md">

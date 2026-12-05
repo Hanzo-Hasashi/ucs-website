@@ -10,23 +10,20 @@ import {
   Trash2,
   ExternalLink,
   LogOut,
-  Sparkles,
   MapPin,
   Clock,
-  BookOpen,
   CheckCircle2,
   GraduationCap,
   UploadCloud,
   FileUp,
   Download,
-  Paperclip,
   X
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import Textarea from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { Card } from "@/components/ui/card"
 import {
   Select,
   SelectContent,
@@ -46,7 +43,6 @@ import {
   clearStaffSession,
   authenticateStaff,
   getStaffDisplayName,
-  formatStaffAuthor,
   getStoredDriveDirectory,
   saveDriveDirectory,
   GoogleDriveDirectory,

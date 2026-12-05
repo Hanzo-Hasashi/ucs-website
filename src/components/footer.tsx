@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Facebook, Twitter, Linkedin, Github } from 'lucide-react'
+import { Facebook, Linkedin, Github } from 'lucide-react'
 
 export function Footer() {
   const pathname = usePathname()

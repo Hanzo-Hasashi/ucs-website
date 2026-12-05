@@ -1,20 +1,16 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import {
-  Calendar,
   CalendarX2,
   Clock,
   MapPin,
   Search,
   PlusCircle,
-  ExternalLink,
-  Sparkles,
   CheckCircle2,
   ArrowRight
 } from "lucide-react"
