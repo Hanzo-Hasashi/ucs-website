@@ -1,12 +1,9 @@
 import { HeroSection } from "@/components/hero-section"
 import { FAQSection } from "@/components/faq-section"
 import { SignUpSection } from "@/components/sign-up-section"
-import LatestEventsSection from "@/components/latestevents"
+
 
 import { Code2, Users, Calendar, Trophy } from 'lucide-react'
-
-
-
 
 export default function Home() {
   return (
@@ -57,7 +54,6 @@ export default function Home() {
         </div>
       </section>
 
-      <LatestEventsSection />
 
       <FAQSection />
       <SignUpSection />

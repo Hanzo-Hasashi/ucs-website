@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Checkbox } from "@/components/ui/checkbox"
-import { useToast } from "@/components/ui/use-toast"
+import { useRouter } from "next/navigation"
 
 const formSchema = z.object({
   fullName: z.string().min(2, {
@@ -31,7 +31,7 @@ const formSchema = z.object({
 })
 
 export function SignUpSection() {
-  const { toast } = useToast()
+  const router = useRouter()
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -40,20 +40,20 @@ export function SignUpSection() {
   })
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    toast({
-      title: "Registration submitted!",
-      description: "We'll get back to you shortly with more information.",
-    })
-    console.log(values)
+    try {
+      localStorage.setItem("ucs_current_user", JSON.stringify(values))
+    } catch {}
+    // Direct student straight to the dashboard
+    router.push("/dashboard")
   }
 
   return (
     <section className="py-12 md:py-24 bg-muted/50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-4 mb-12">
-          <h2 className="text-3xl font-bold sm:text-4xl font-display">Join Our Society</h2>
+          <h2 className="text-3xl font-bold sm:text-4xl font-display">Student Portal Login & Register</h2>
           <p className="text-lg text-muted-foreground font-sans">
-            Be part of an exciting community of tech enthusiasts and innovators
+            Access your student dashboard and be part of UNZA's premier tech society
           </p>
         </div>
         <div className="mx-auto max-w-md">
@@ -121,7 +121,7 @@ export function SignUpSection() {
                 )}
               />
               <Button type="submit" className="w-full">
-                Sign Up
+                Login to Dashboard
               </Button>
             </form>
           </Form>

@@ -1,0 +1,17 @@
+export const Colors = {
+  primary: '#2C8992',
+  primaryDark: '#1E636A',
+  primaryLight: '#3FB3BE',
+  accent: '#FF9000',
+  accentHover: '#E07E00',
+  bgDark: '#081016',
+  cardDark: '#0E1D27',
+  cardDarkElevated: '#142735',
+  borderDark: '#1B3547',
+  textDark: '#FFFFFF',
+  textMutedDark: '#94A3B8',
+  success: '#10B981',
+  warning: '#F59E0B',
+  badgeBg: 'rgba(44, 137, 146, 0.15)',
+  accentBg: 'rgba(255, 144, 0, 0.15)',
+};

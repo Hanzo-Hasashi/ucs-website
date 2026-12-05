@@ -52,24 +52,16 @@ export function HeroSection() {
             technology. Join us in shaping the future of computing.
           </p>
 
-          <div className="flex flex-col sm:flex-row justify-center gap-4 pt-6">
+          <div className="flex justify-center pt-6">
             <Button 
               asChild 
               size="lg"
               className="bg-[#2C8992] hover:bg-[#2C8992]/90 text-white font-semibold px-8 shadow-lg hover:shadow-xl transition-all duration-300"
             >
               <Link href="/join" className="font-mono flex items-center gap-2">
-                Join Now
+                Login
                 <ArrowRight className="w-4 h-4" />
               </Link>
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg" 
-              asChild
-              className="font-mono border-[#2C8992] text-[#2C8992] hover:bg-[#2C8992]/10 shadow-lg hover:shadow-xl transition-all duration-300"
-            >
-              <Link href="/about">Learn More</Link>
             </Button>
           </div>
         </div>

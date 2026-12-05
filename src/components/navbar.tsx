@@ -2,8 +2,9 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { useRouter, usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
-import { MoonIcon, SunIcon, Menu, ExternalLink } from 'lucide-react'
+import { MoonIcon, SunIcon, Menu, LogOut } from 'lucide-react'
 import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
 import {
@@ -16,36 +17,53 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 
 export function Navbar() {
   const { setTheme } = useTheme()
+  const router = useRouter()
+  const pathname = usePathname()
+  const isLandingPage = pathname === "/"
+
   const [isScrolled, setIsScrolled] = React.useState(false)
   const [isOpen, setIsOpen] = React.useState(false)
+  const [isLoggedIn, setIsLoggedIn] = React.useState(false)
+
+  // Check auth state on mount and on storage changes
+  React.useEffect(() => {
+    const checkAuth = () => {
+      try {
+        const stored = localStorage.getItem("ucs_current_user")
+        setIsLoggedIn(!!stored)
+      } catch {
+        setIsLoggedIn(false)
+      }
+    }
+    checkAuth()
+    window.addEventListener("storage", checkAuth)
+    return () => window.removeEventListener("storage", checkAuth)
+  }, [])
 
   React.useEffect(() => {
     const handleScroll = () => {
-      const offset = window.scrollY
-      setIsScrolled(offset > 50)
+      setIsScrolled(window.scrollY > 50)
     }
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const navigation = [
+  const handleLogout = () => {
+    try {
+      localStorage.removeItem("ucs_current_user")
+    } catch {}
+    setIsLoggedIn(false)
+    setIsOpen(false)
+    router.push("/")
+  }
+
+  // Navigation items for pages other than the landing page
+  const navItems = [
     { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Blog", href: "/blog" },
-    { name: "Projects", href: "/projects" },
+    { name: "Dashboard", href: "/dashboard" },
     { name: "Events", href: "/events" },
     { name: "Donate", href: "/donate" },
-    { name: "Executive", href: "/executive" },
-  ]
-
-  // Mobile-only external link
-  const mobileOnlyNav = [
-    { 
-      name: "Learn How to Code", 
-      href: "https://skillforge-01185.web.app/", 
-      icon: <ExternalLink className="h-4 w-4 ml-1" />,
-      isExternal: true
-    }
+    { name: "Staff", href: "/staff" },
   ]
 
   return (
@@ -68,15 +86,46 @@ export function Navbar() {
           {/* Desktop Navigation */}
           <div className="hidden md:block">
             <div className="ml-10 flex items-center space-x-4">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="px-3 py-2 text-sm font-medium hover:text-primary font-sans"
-                >
-                  {item.name}
+              {!isLandingPage && (
+                <>
+                  {navItems.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      className="px-3 py-2 text-sm font-medium hover:text-primary font-sans"
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+
+                  {isLoggedIn ? (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={handleLogout}
+                      className="rounded-full border-primary/40 text-primary hover:bg-primary/10 text-xs px-4 font-semibold shadow-sm flex items-center gap-1.5"
+                    >
+                      <LogOut className="h-3.5 w-3.5" />
+                      Logout
+                    </Button>
+                  ) : (
+                    <Link href="/join">
+                      <Button size="sm" className="rounded-full bg-primary hover:bg-primary/90 text-white text-xs px-4 font-semibold shadow-sm">
+                        Login
+                      </Button>
+                    </Link>
+                  )}
+                </>
+              )}
+
+              {isLandingPage && !isLoggedIn && (
+                <Link href="/join">
+                  <Button size="sm" className="rounded-full bg-primary hover:bg-primary/90 text-white text-xs px-4 font-semibold shadow-sm">
+                    Login
+                  </Button>
                 </Link>
-              ))}
+              )}
+
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" size="icon">
@@ -101,43 +150,57 @@ export function Navbar() {
           </div>
 
           {/* Mobile Navigation */}
-          <div className="flex md:hidden">
-            <Sheet open={isOpen} onOpenChange={setIsOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Menu className="h-6 w-6" />
-                  <span className="sr-only">Open menu</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent>
-                <div className="flex flex-col space-y-4 mt-4">
-                  {navigation.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={() => setIsOpen(false)}
-                      className="px-3 py-2 text-sm font-medium hover:text-primary"
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                  {/* Mobile-only external link */}
-                  {mobileOnlyNav.map((item) => (
-                    <a
-                      key={item.name}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setIsOpen(false)}
-                      className="px-3 py-2 text-sm font-medium hover:text-primary flex items-center"
-                    >
-                      {item.name}
-                      {item.icon}
-                    </a>
-                  ))}
-                </div>
-              </SheetContent>
-            </Sheet>
+          <div className="flex md:hidden items-center space-x-2">
+            {isLandingPage ? (
+              !isLoggedIn && (
+                <Link href="/join">
+                  <Button size="sm" className="rounded-full bg-primary hover:bg-primary/90 text-white text-xs px-3 font-semibold shadow-sm">
+                    Login
+                  </Button>
+                </Link>
+              )
+            ) : (
+              <Sheet open={isOpen} onOpenChange={setIsOpen}>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <Menu className="h-6 w-6" />
+                    <span className="sr-only">Open menu</span>
+                  </Button>
+                </SheetTrigger>
+                <SheetContent>
+                  <div className="flex flex-col space-y-4 mt-4">
+                    {navItems.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setIsOpen(false)}
+                        className="px-3 py-2 text-sm font-medium hover:text-primary"
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+
+                    {isLoggedIn ? (
+                      <button
+                        onClick={handleLogout}
+                        className="px-3 py-2 text-sm font-semibold text-destructive hover:text-destructive/80 flex items-center gap-2 text-left"
+                      >
+                        <LogOut className="h-4 w-4" />
+                        Logout
+                      </button>
+                    ) : (
+                      <Link
+                        href="/join"
+                        onClick={() => setIsOpen(false)}
+                        className="px-3 py-2 text-sm font-semibold text-primary hover:text-primary/80"
+                      >
+                        Login
+                      </Link>
+                    )}
+                  </div>
+                </SheetContent>
+              </Sheet>
+            )}
           </div>
         </div>
       </div>

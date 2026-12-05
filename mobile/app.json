@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "UNZA Computer Society",
+    "slug": "unza-cs-society",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#081016"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "zm.unza.cs.society"
+    },
+    "android": {
+      "package": "zm.unza.cs.society",
+      "adaptiveIcon": {
+        "backgroundColor": "#081016",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "87887e0e-7cd9-4770-a1ed-e72ef5fc9e48"
+      }
+    }
+  }
+}

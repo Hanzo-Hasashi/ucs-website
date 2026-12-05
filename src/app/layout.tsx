@@ -26,7 +26,7 @@ export default function RootLayout({
         <meta name="description" content="Welcome to the University of Zambia Computer Science Society - Empowering future tech leaders" />
       </head>
       <body className={cn("min-h-screen font-sans antialiased", inter.className)}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <div className="relative flex min-h-screen flex-col">
             <Navbar />
             <main className="flex-1">{children}</main>
